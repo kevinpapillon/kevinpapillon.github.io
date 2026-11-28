@@ -315,6 +315,13 @@ figcaption strong { display: block; color: var(--encre); font-weight: 700; font-
 /* ---------------------------------------------------------------- arrivée sur le site */
 .intro { display: none; }
 .intro-on, .intro-on body { overflow: hidden; }
+/* pendant la plongée, autour de la page qui grandit : le même fond que le haut du site */
+.intro-on body {
+  background-color: var(--acier);
+  background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.intro .i-dessin * { vector-effect: non-scaling-stroke; }
 .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 200; cursor: pointer; background: #1d2125; }
 .intro-on .intro.pret { background: transparent; }
 .intro svg { position: absolute; inset: 0; width: 100%; height: 100%; }

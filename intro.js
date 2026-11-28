@@ -34,14 +34,14 @@
 <svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" aria-hidden="true">
   <defs>
     <pattern id="i-grille" width="28" height="28" patternUnits="userSpaceOnUse">
-      <rect width="28" height="28" fill="#1d2125"/><path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,.035)"/>
+      <rect width="28" height="28" fill="#1d2125"/><path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,.028)"/>
     </pattern>
     <mask id="i-trou" maskUnits="userSpaceOnUse" x="${-W}" y="${-H}" width="${3 * W}" height="${3 * H}">
       <rect x="${-W}" y="${-H}" width="${3 * W}" height="${3 * H}" fill="#fff"/>
-      <ellipse cx="${cx}" cy="${yH}" rx="${rx}" ry="${ry}" fill="#000"/>
+      <ellipse id="i-trou-e" cx="${cx}" cy="${yH}" rx="${rx}" ry="${ry}" fill="#000"/>
     </mask>
   </defs>
-  <g class="i-scene" style="transform-origin:${cx}px ${yH}px">
+  <g class="i-scene">
     <rect x="${-W}" y="${-H}" width="${3 * W}" height="${3 * H}" fill="url(#i-grille)" mask="url(#i-trou)"/>
     <ellipse class="i-dedans" cx="${cx}" cy="${yH}" rx="${rx}" ry="${ry}" fill="#111417"/>
     <g class="i-dessin" fill="none" stroke="#cfd6dc" stroke-width="1.3" stroke-linecap="round">
@@ -127,9 +127,28 @@
   // révélation : l'intérieur de la boîte s'ouvre sur la page, le dessin s'efface, on plonge dans l'ouverture
   const REVEL = 2000, ZOOM = 2150, FIN = 3250;
   A(q(".i-dedans"), [{ opacity: 1 }, { opacity: 0 }], REVEL, 320, "ease");
-  A(q(".i-dessin"), [{ opacity: 1 }, { opacity: 0 }], ZOOM - 50, 300, "ease");
+  A(q(".i-dessin"), [{ opacity: 1 }, { opacity: 0 }], ZOOM + 60, 380, "ease");
   A(cart, [{ opacity: 1 }, { opacity: 0 }], ZOOM - 100, 260, "ease").effect.updateTiming({ fill: "forwards" });
-  A(q(".i-scene"), [{ transform: "scale(1)" }, { transform: `scale(${s})` }], ZOOM, FIN - ZOOM, "cubic-bezier(.7,0,.84,0)");
+
+  // la plongée : l'ouverture s'agrandit (le fond, lui, ne bouge pas, comme le fond du site),
+  // le dessin grossit en s'effaçant, et la page, plus loin derrière, avance jusqu'à sa vraie taille
+  const page = document.querySelector("main");
+  const trou = q("#i-trou-e"), dedans = q(".i-dedans"), dessin = q(".i-dessin");
+  const M0 = 0.62;
+  const yPage = yH + scrollY;
+  const entreSort = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  page.style.transformOrigin = `${cx}px ${yPage}px`;
+  page.style.willChange = "transform";
+  function plongee(t) {
+    const p = Math.max(0, Math.min(1, (t - ZOOM) / (FIN - ZOOM)));
+    const S = 1 + (s - 1) * Math.pow(p, 2.6);
+    trou.setAttribute("rx", rx * S); trou.setAttribute("ry", ry * S);
+    dedans.setAttribute("rx", rx * S); dedans.setAttribute("ry", ry * S);
+    dessin.setAttribute("transform", `translate(${cx} ${yH}) scale(${S}) translate(${-cx} ${-yH})`);
+    const m = M0 + (1 - M0) * entreSort(p);
+    page.style.transform = m >= 0.9999 ? "" : `scale(${m})`;
+  }
+  plongee(0);
 
   /* ------------------------------------------------------------ compteur à rouleaux */
   const cpt = q("#intro-compteur");
@@ -162,6 +181,7 @@
     if (fini) return;
     fini = true;
     anims.forEach((a) => a.cancel());
+    page.style.transform = ""; page.style.transformOrigin = ""; page.style.willChange = "";
     html.classList.remove("intro-on");
     el.remove();
   };
@@ -174,6 +194,7 @@
     const t = +fige[1];
     anims.forEach((a) => { a.pause(); a.currentTime = t; });
     regler(valeur(t));
+    plongee(t);
     return;
   }
   const t0 = performance.now();
@@ -181,7 +202,8 @@
     if (fini) return;
     const e = t - t0;
     regler(valeur(e));
-    if (e < 1800) requestAnimationFrame(compte);
+    plongee(e);
+    if (e < FIN) requestAnimationFrame(compte);
   })(t0);
   setTimeout(finir, FIN + 30);
 })();
