@@ -311,3 +311,29 @@ figcaption strong { display: block; color: var(--encre); font-weight: 700; font-
   #v-loupe { display: none; }
 }
 @media (hover: none) { #v-loupe { display: none; } }
+
+/* ---------------------------------------------------------------- arrivée sur le site */
+.intro { display: none; }
+.intro-on, .intro-on body { overflow: hidden; }
+.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 200; cursor: pointer; background: #1d2125; }
+.intro-on .intro.pret { background: transparent; }
+.intro svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.entete { transition: background-color .3s, color .3s, border-color .3s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.intro-on .entete { transform: translateY(-100%); }
+#chaine { transition: opacity .6s; }
+.intro-on #chaine { opacity: 0; }
+.intro-cartouche {
+  position: absolute; right: clamp(16px, 4vw, 48px); bottom: clamp(16px, 4vw, 44px);
+  display: grid; grid-template-columns: auto auto;
+  border: 1px solid #4a525a; background: rgba(29, 33, 37, .88); color: #eef1f3;
+}
+.ic-nom { grid-column: 1; padding: 11px 18px 9px; border-right: 1px solid #4a525a; border-bottom: 1px solid #4a525a; font-weight: 800; font-stretch: 70%; font-size: 1.6rem; line-height: 1; }
+.ic-metier { grid-column: 1; grid-row: 2; padding: 8px 18px 10px; border-right: 1px solid #4a525a; font-style: italic; font-stretch: 78%; color: #a3adb6; font-size: 1rem; }
+.ic-compteur { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 8px; padding: 0 18px; font-size: 2.1rem; }
+.ic-pc { font-weight: 700; font-stretch: 70%; color: #a3adb6; font-size: 1.4rem; }
+@media (max-width: 640px) {
+  .intro-cartouche { left: 16px; right: 16px; bottom: 16px; grid-template-columns: 1fr auto; }
+  .ic-nom { font-size: 1.35rem; padding: 10px 14px 8px; }
+  .ic-metier { font-size: .92rem; padding: 7px 14px 9px; }
+  .ic-compteur { font-size: 1.7rem; padding: 0 14px; }
+}
