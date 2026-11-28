@@ -249,6 +249,8 @@
   if (!dlg || !dlg.showModal) return;
   const vue = document.getElementById("vue");
   const loupe = document.getElementById("loupe");
+  const porte = document.getElementById("porte-media");
+  const croix = document.getElementById("v-croix");
   const btLoupe = document.getElementById("v-loupe");
   let courant = 0, media = null, loupeActive = fin;
   btLoupe.setAttribute("aria-pressed", String(loupeActive));
@@ -271,7 +273,7 @@
       media.playsInline = true;
       media.autoplay = true;
     }
-    vue.insertBefore(media, loupe);
+    porte.insertBefore(media, croix);
     document.getElementById("c-titre").textContent = p.titre;
     document.getElementById("c-ligne").textContent = p.ligne;
     document.getElementById("c-poste").textContent = p.poste;
@@ -308,7 +310,9 @@
   });
 
   // loupe : grossissement sous le curseur, avec réticule et graduations
+  croix.addEventListener("click", () => dlg.close());
   vue.addEventListener("pointermove", (ev) => {
+    if (ev.target.closest(".croix")) { loupe.style.display = "none"; return; }
     if (!loupeActive || ev.pointerType !== "mouse" || !media || media.tagName !== "IMG") return;
     const r = media.getBoundingClientRect();
     const x = ev.clientX - r.left, y = ev.clientY - r.top;
