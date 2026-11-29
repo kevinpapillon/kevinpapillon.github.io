@@ -262,8 +262,8 @@ figcaption strong { display: block; color: var(--encre); font-weight: 700; font-
 .ouvrir:hover .cote, .ouvrir:focus-visible .cote { opacity: 1; transform: none; }
 .vedette .cote-h i { background: var(--papier); }
 
-.aujourdhui { background: var(--papier-2); }
-.aujourdhui .cote-h i { background: var(--papier-2); }
+.fonderie { background: var(--papier-2); }
+.fonderie .cote-h i { background: var(--papier-2); }
 
 /* ---------------------------------------------------------------- pied */
 .pied { background: #101214; color: var(--acier-texte-2); padding: 56px 0 64px; font-size: 1rem; }
