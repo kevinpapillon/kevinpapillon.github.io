@@ -140,15 +140,23 @@ p { margin: 0 0 1em; }
 #compteur-ligne { font-size: 2.1rem; }
 .lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* ---------------------------------------------------------------- mon métier */
-.poste { padding: clamp(80px, 11vw, 140px) 0 clamp(70px, 9vw, 120px); }
-.poste-grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.portraits { max-width: 440px; }
+/* ---------------------------------------------------------------- mon métier, mon projet, mes compétences */
+.poste { padding: clamp(80px, 11vw, 140px) 0 0; }
+.poste-grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+/* la photo, détourée et fondue dans la page, reste à côté des trois textes pendant qu'on les lit */
+.portraits { max-width: 440px; position: sticky; top: 96px; }
 .portraits figure { margin: 0; }
-.portraits img { width: 100%; height: auto; }
-.poste-texte h2 { margin-bottom: 26px; }
-.poste-texte p { max-width: 34em; font-size: 1.2rem; }
-@media (max-width: 820px) { .poste-grille { grid-template-columns: 1fr; } }
+.portraits img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 120px); }
+.volet + .volet { margin-top: clamp(38px, 5vw, 60px); padding-top: clamp(34px, 4.4vw, 54px); border-top: 1px solid var(--trait); }
+.volet h2, .exemples h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); text-wrap: balance; }
+.volet h2 { margin-bottom: 24px; }
+.volet p { max-width: 34em; font-size: 1.2rem; }
+.volet p:last-child { margin-bottom: 0; }
+@media (max-width: 820px) {
+  .poste-grille { grid-template-columns: 1fr; }
+  .portraits { position: static; max-width: 300px; }
+  .portraits img { max-height: none; }
+}
 
 /* pupitre : plaque d'acier brossé avec ses instruments */
 .pupitre {
@@ -186,8 +194,14 @@ p { margin: 0 0 1em; }
   .cadran { max-width: 200px; }
 }
 
+/* le titre qui annonce les photos, juste sous le pupitre */
+.exemples { padding-top: clamp(64px, 8vw, 104px); }
+.exemples h2 { margin-bottom: 16px; }
+.exemples p { max-width: 34em; margin: 0; font-size: 1.2rem; color: var(--encre-2); }
+
 /* ---------------------------------------------------------------- chapitres */
 .chapitre { padding: clamp(80px, 10vw, 130px) 0 clamp(50px, 7vw, 90px); border-top: 1px solid var(--trait); }
+.exemples + .chapitre { border-top: 0; padding-top: clamp(56px, 7vw, 88px); }
 .chapitre-tete { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(30px, 6vw, 80px); align-items: start; }
 .chapitre-texte { padding-top: clamp(0px, 4vw, 48px); }
 .chapitre-texte h2 { margin-bottom: 30px; }
