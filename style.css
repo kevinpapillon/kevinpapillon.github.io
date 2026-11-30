@@ -75,11 +75,13 @@ p { margin: 0 0 1em; }
 }
 .entete .nom { font-weight: 800; font-stretch: 72%; font-size: 1.25rem; text-decoration: none; letter-spacing: .01em; }
 .entete nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
-.entete nav a { text-decoration: none; font-weight: 600; font-size: 1.02rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+.entete nav a { text-decoration: none; font-weight: 600; font-size: 1.02rem; padding: 6px 0; white-space: nowrap; border-bottom: 2px solid transparent; }
 .entete nav a:hover { border-bottom-color: var(--jaune); }
 @media (max-width: 560px) {
   .entete { justify-content: center; }
   .entete .nom { display: none; }
+  .entete nav { gap: 12px; }
+  .entete nav a { font-size: .95rem; }
 }
 
 /* chaîne à rouleaux, entraînée par le défilement (grands écrans) */
@@ -263,7 +265,19 @@ figcaption strong { display: block; color: var(--encre); font-weight: 700; font-
 .vedette .cote-h i { background: var(--papier); }
 
 .fonderie { background: var(--papier-2); }
-.fonderie .cote-h i { background: var(--papier-2); }
+
+/* ---------------------------------------------------------------- contact */
+.contact { padding: clamp(80px, 10vw, 130px) 0; border-top: 1px solid var(--trait); }
+.contact h2 { margin-bottom: clamp(30px, 4vw, 46px); }
+.contact-liens { display: flex; flex-wrap: wrap; gap: 30px clamp(40px, 8vw, 110px); }
+.contact-liens p { margin: 0; }
+.contact-liens a {
+  display: inline-block; margin-top: 6px; color: #fff;
+  font-weight: 750; font-stretch: 72%; font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.1;
+  text-decoration: underline; text-decoration-color: var(--jaune); text-decoration-thickness: 2px; text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.contact-liens a:hover { color: var(--jaune); }
 
 /* ---------------------------------------------------------------- pied */
 .pied { background: #101214; color: var(--acier-texte-2); padding: 56px 0 64px; font-size: 1rem; }
